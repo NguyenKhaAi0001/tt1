@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chăn Nuôi Heo Việt Nam - Kỹ Thuật & Kinh Nghiệm Thực Tế</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #059669 0%, #065f46 100%); }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .pig-icon { animation: bounce 2s infinite; }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .price-update { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <span class="text-4xl pig-icon">🐷</span>
+                    <div>
+                        <h1 class="text-xl font-extrabold text-emerald-700">HeoViet Pro</h1>
+                        <p class="text-xs text-gray-500">Chăn nuôi thông minh</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="text-gray-700 hover:text-emerald-600 font-semibold transition">Trang chủ</a>
+                    <a href="#techniques" class="text-gray-700 hover:text-emerald-600 font-semibold transition">Kỹ thuật</a>
+                    <a href="#breeds" class="text-gray-700 hover:text-emerald-600 font-semibold transition">Giống heo</a>
+                    <a href="#nutrition" class="text-gray-700 hover:text-emerald-600 font-semibold transition">Dinh dưỡng</a>
+                    <a href="#diseases" class="text-gray-700 hover:text-emerald-600 font-semibold transition">Phòng bệnh</a>
+                    <a href="#prices" class="text-gray-700 hover:text-emerald-600 font-semibold transition">Giá heo</a>
+                </div>
+                <button onclick="toggleMenu()" class="md:hidden text-2xl">☰</button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-emerald-600">Trang chủ</a>
+                <a href="#techniques" class="block py-2 text-gray-700 hover:text-emerald-600">Kỹ thuật</a>
+                <a href="#breeds" class="block py-2 text-gray-700 hover:text-emerald-600">Giống heo</a>
+                <a href="#nutrition" class="block py-2 text-gray-700 hover:text-emerald-600">Dinh dưỡng</a>
+                <a href="#diseases" class="block py-2 text-gray-700 hover:text-emerald-600">Phòng bệnh</a>
+                <a href="#prices" class="block py-2 text-gray-700 hover:text-emerald-600">Giá heo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">
+                        Chăn Nuôi Heo<br>
+                        <span class="text-yellow-300">Hiệu Quả & Bền Vững</span>
+                    </h2>
+                    <p class="text-lg mb-8 text-emerald-100">
+                        Chia sẻ kinh nghiệm thực tế từ 15+ năm trong ngành chăn nuôi heo tại Việt Nam. 
+                        Từ quy mô hộ gia đình đến trang trại công nghiệp.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#techniques" class="bg-yellow-400 text-emerald-900 px-6 py-3 rounded-full font-bold hover:bg-yellow-300 transition">
+                            Xem kỹ thuật nuôi
+                        </a>
+                        <a href="#calculator" class="border-2 border-white px-6 py-3 rounded-full font-bold hover:bg-white hover:text-emerald-700 transition">
+                            Tính chi phí
+                        </a>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-3xl p-8">
+                        <div class="text-8xl mb-4">🐖</div>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <p class="text-3xl font-bold text-yellow-300">500+</p>
+                                <p class="text-sm">Bài viết</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-yellow-300">15K+</p>
+                                <p class="text-sm">Nông dân</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-yellow-300">63</p>
+                                <p class="text-sm">Tỉnh thành</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Ticker -->
+    <section id="prices" class="bg-emerald-800 text-white py-4">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <div class="flex items-center space-x-2">
+                    <span class="price-update bg-red-500 text-xs px-2 py-1 rounded">LIVE</span>
+                    <span class="font-bold">Giá heo hơi hôm nay:</span>
+                </div>
+                <div class="flex flex-wrap gap-6 text-sm">
+                    <span><strong>Miền Bắc:</strong> <span id="priceNorth" class="text-yellow-300 font-bold">62,000</span> đ/kg</span>
+                    <span><strong>Miền Trung:</strong> <span id="priceCenter" class="text-yellow-300 font-bold">61,000</span> đ/kg</span>
+                    <span><strong>Miền Nam:</strong> <span id="priceSouth" class="text-yellow-300 font-bold">60,000</span> đ/kg</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Techniques Section -->
+    <section id="techniques" class="py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-extrabold text-gray-800 mb-4">🔧 Kỹ Thuật Chăn Nuôi</h3>
+                <p class="text-gray-600 max-w-2xl mx-auto">Những kiến thức cơ bản và nâng cao giúp bạn thành công trong chăn nuôi heo</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover transition duration-300">
+                    <div class="text-4xl mb-4">🏠</div>
+                    <h4 class="font-bold text-lg text-gray-800 mb-2">Thiết kế chuồng trại</h4>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                        <li>• Diện tích: 1.5-2m²/con thịt</li>
+                        <li>• Hướng Đông-Nam thông thoáng</li>
+                        <li>• Độ dốc nền 2-3%</li>
+                        <li>• Hệ thống làm mát tự động</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover transition duration-300">
+                    <div class="text-4xl mb-4">🌡️</div>
+                    <h4 class="font-bold text-lg text-gray-800 mb-2">Kiểm soát môi trường</h4>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                        <li>• Nhiệt độ: 25-30°C</li>
+                        <li>• Độ ẩm: 60-70%</li>
+                        <li>• Thông gió liên tục</li>
+                        <li>• Xử lý chất thải biogas</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover transition duration-300">
+                    <div class="text-4xl mb-4">💉</div>
+                    <h4 class="font-bold text-lg text-gray-800 mb-2">Lịch tiêm phòng</h4>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                        <li>• 3 ngày: Sắt + Vitamin</li>
+                        <li>• 21 ngày: Dịch tả lần 1</li>
+                        <li>• 35 ngày: LMLM lần 1</li>
+                        <li>• 56 ngày: Nhắc lại các mũi</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover transition duration-300">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h4 class="font-bold text-lg text-gray-800 mb-2">Chỉ số theo dõi</h4>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                        <li>• FCR mục tiêu: 2.4-2.6</li>
+                        <li>• ADG: 750-850g/ngày</li>
+                        <li>• Tỷ lệ nạc: >56%</li>
+                        <li>• Xuất chuồng: 100-110kg</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breeds Section -->
+    <section id="breeds" class="py-16 bg-emerald-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-extrabold text-gray-800 mb-4">🐷 Các Giống Heo Phổ Biến</h3>
+                <p class="text-gray-600">Lựa chọn giống phù hợp với điều kiện và mục tiêu chăn nuôi</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover transition duration-300">
+                    <div class="bg-gradient-to-r from-pink-400 to-pink-500 h-32 flex items-center justify-center">
+                        <span class="text-6xl">🐖</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl text-gray-800 mb-2">Heo Yorkshire (Đại Bạch)</h4>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <p><strong>Đặc điểm:</strong> Màu trắng, tai đứng, thân dài</p>
+                            <p><strong>Trọng lượng:</strong> 250-350kg (trưởng thành)</p>
+                            <p><strong>Ưu điểm:</strong> Tỷ lệ nạc cao, sinh sản tốt (10-12 con/lứa)</p>
+                            <p><strong>Phù hợp:</strong> Làm nái hoặc lai tạo</p>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <span class="bg-emerald-100 text-emerald-700 text-xs px-2 py-1 rounded">Phổ biến</span>
+                            <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">Năng suất cao</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover transition duration-300">
+                    <div class="bg-gradient-to-r from-red-400 to-red-500 h-32 flex items-center justify-center">
+                        <span class="text-6xl">🐗</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl text-gray-800 mb-2">Heo Duroc</h4>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <p><strong>Đặc điểm:</strong> Màu nâu đỏ, tai rủ, cơ bắp phát triển</p>
+                            <p><strong>Trọng lượng:</strong> 300-400kg (trưởng thành)</p>
+                            <p><strong>Ưu điểm:</strong> Tăng trọng nhanh, thịt thơm ngon</p>
+                            <p><strong>Phù hợp:</strong> Làm đực giống, lai tạo heo thịt</p>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <span class="bg-orange-100 text-orange-700 text-xs px-2 py-1 rounded">Thịt ngon</span>
+                            <span class="bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded">Đực giống</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover transition duration-300">
+                    <div class="bg-gradient-to-r from-gray-400 to-gray-500 h-32 flex items-center justify-center">
+                        <span class="text-6xl">🐽</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl text-gray-800 mb-2">Heo Landrace</h4>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <p><strong>Đặc điểm:</strong> Màu trắng, tai rủ, thân rất dài</p>
+                            <p><strong>Trọng lượng:</strong> 250-350kg (trưởng thành)</p>
+                            <p><strong>Ưu điểm:</strong> Sinh sản tốt, nuôi con giỏi</p>
+                            <p><strong>Phù hợp:</strong> Làm nái nền, lai với Yorkshire</p>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <span class="bg-pink-100 text-pink-700 text-xs px-2 py-1 rounded">Nái tốt</span>
+                            <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded">Nhiều con</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutrition Section -->
+    <section id="nutrition" class="py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-extrabold text-gray-800 mb-4">🌾 Dinh Dưỡng & Thức Ăn</h3>
+                <p class="text-gray-600">Công thức phối trộn thức ăn theo từng giai đoạn phát triển</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h4 class="font-bold text-xl text-emerald-700 mb-4">📋 Khẩu phần theo giai đoạn</h4>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-yellow-400 pl-4 py-2">
+                            <p class="font-bold text-gray-800">Heo con (5-15kg)</p>
+                            <p class="text-sm text-gray-600">Protein: 20-22% | ME: 3300 kcal/kg</p>
+                            <p class="text-sm text-gray-500">Thức ăn dạng bột mịn, cho ăn 4-5 lần/ngày</p>
+                        </div>
+                        <div class="border-l-4 border-green-400 pl-4 py-2">
+                            <p class="font-bold text-gray-800">Heo choai (15-30kg)</p>
+                            <p class="text-sm text-gray-600">Protein: 18-20% | ME: 3200 kcal/kg</p>
+                            <p class="text-sm text-gray-500">Chuyển sang dạng viên, 3 lần/ngày</p>
+                        </div>
+                        <div class="border-l-4 border-blue-400 pl-4 py-2">
+                            <p class="font-bold text-gray-800">Heo vỗ béo (30-60kg)</p>
+                            <p class="text-sm text-gray-600">Protein: 16-18% | ME: 3100 kcal/kg</p>
+                            <p class="text-sm text-gray-500">Cho ăn tự do hoặc 2 lần/ngày</p>
+                        </div>
+                        <div class="border-l-4 border-purple-400 pl-4 py-2">
+                            <p class="font-bold text-gray-800">Heo xuất chuồng (60-110kg)</p>
+                            <p class="text-sm text-gray-600">Protein: 14-16% | ME: 3000 kcal/kg</p>
+                            <p class="text-sm text-gray-500">Tăng tinh bột, giảm đạm cuối kỳ</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h4 class="font-bold text-xl text-emerald-700 mb-4">🧪 Công thức phối trộn (100kg)</h4>
+                    <table class="w-full text-sm">
+                        <thead class="bg-emerald-50">
+                            <tr>
+                                <th class="text-left p-2 rounded-l">Nguyên liệu</th>
+                                <th class="text-center p-2">Heo con</th>
+                                <th class="text-center p-2">Heo thịt</th>
+                                <th class="text-center p-2 rounded-r">Heo nái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b"><td class="p-2">Ngô nghiền</td><td class="text-center">45kg</td><td class="text-center">55kg</td><td class="text-center">50kg</td></tr>
+                            <tr class="border-b"><td class="p-2">Cám gạo</td><td class="text-center">15kg</td><td class="text-center">20kg</td><td class="text-center">18kg</td></tr>
+                            <tr class="border-b"><td class="p-2">Khô đậu tương</td><td class="text-center">25kg</td><td class="text-center">15kg</td><td class="text-center">20kg</td></tr>
+                            <tr class="border-b"><td class="p-2">Bột cá</td><td class="text-center">8kg</td><td class="text-center">5kg</td><td class="text-center">6kg</td></tr>
+                            <tr class="border-b"><td class="p-2">Premix khoáng</td><td class="text-center">3kg</td><td class="text-center">2.5kg</td><td class="text-center">3kg</td></tr>
+                            <tr class="border-b"><td class="p-2">Bột xương</td><td class="text-center">2kg</td><td class="text-center">1.5kg</td><td class="text-center">2kg</td></tr>
+                            <tr><td class="p-2">Muối</td><td class="text-center">0.5kg</td><td class="text-center">0.5kg</td><td class="text-center">0.5kg</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="text-xs text-gray-500 mt-4">* Công thức tham khảo, cần điều chỉnh theo giá nguyên liệu và tình hình thực tế</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disease Prevention -->
+    <section id="diseases" class="py-16 bg-red-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-extrabold text-gray-800 mb-4">🏥 Phòng & Trị Bệnh</h3>
+                <p class="text-gray-600">Nhận biết sớm và xử lý các bệnh thường gặp ở heo</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl p-5 shadow-lg border-l-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">🦠 Dịch tả heo châu Phi (ASF)</h4>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Triệu chứng:</strong> Sốt cao 41-42°C, da đỏ tím, xuất huyết, chết đột ngột</p>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Phòng:</strong> An toàn sinh học tuyệt đối, không có vaccine</p>
+                    <p class="text-sm text-red-600 font-semibold">⚠️ Bệnh nguy hiểm, tỷ lệ chết 100%</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-l-4 border-orange-500">
+                    <h4 class="font-bold text-orange-700 mb-2">🦶 Lở mồm long móng (FMD)</h4>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Triệu chứng:</strong> Sốt, loét miệng, mụn nước ở chân, đi khập khiễng</p>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Phòng:</strong> Tiêm vaccine định kỳ 6 tháng/lần</p>
+                    <p class="text-sm text-orange-600 font-semibold">💉 Vaccine: Aftopor, Decivac</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-l-4 border-yellow-500">
+                    <h4 class="font-bold text-yellow-700 mb-2">🤧 Hội chứng hô hấp (PRRS)</h4>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Triệu chứng:</strong> Ho, khó thở, tai xanh tím, sảy thai ở nái</p>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Phòng:</strong> Vaccine PRRS, cải thiện thông gió</p>
+                    <p class="text-sm text-yellow-600 font-semibold">💊 Điều trị: Kháng sinh phổ rộng</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-l-4 border-green-500">
+                    <h4 class="font-bold text-green-700 mb-2">💩 Tiêu chảy heo con</h4>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Nguyên nhân:</strong> E.coli, Salmonella, PED virus</p>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Xử lý:</strong> Bù nước điện giải, kháng sinh (Colistin, Enrofloxacin)</p>
+                    <p class="text-sm text-green-600 font-semibold">🏠 Giữ ấm chuồng, vệ sinh sạch sẽ</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-l-4 border-blue-500">
+                    <h4 class="font-bold text-blue-700 mb-2">🪱 Ký sinh trùng</h4>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Loại:</strong> Giun đũa, sán lá, ghẻ, ve</p>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Phòng:</strong> Tẩy giun định kỳ 2-3 tháng/lần</p>
+                    <p class="text-sm text-blue-600 font-semibold">💊 Thuốc: Ivermectin, Fenbendazole</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-l-4 border-purple-500">
+                    <h4 class="font-bold text-purple-700 mb-2">🌡️ Viêm phổi</h4>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Triệu chứng:</strong> Ho khan, thở bụng, chậm lớn</p>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Phòng:</strong> Vaccine Mycoplasma, giảm mật độ nuôi</p>
+                    <p class="text-sm text-purple-600 font-semibold">💊 Điều trị: Tylosin, Tiamulin</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost Calculator -->
+    <section id="calculator" class="py-16 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <h3 class="text-3xl font-extrabold mb-4">🧮 Tính Chi Phí Chăn Nuôi</h3>
+                <p class="text-emerald-100">Ước tính chi phí và lợi nhuận cho đàn heo của bạn</p>
+            </div>
+            <div class="bg-white rounded-2xl p-8 text-gray-800">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Số lượng heo (con)</label>
+                        <input type="number" id="pigCount" value="50" min="1" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Giá heo giống (đ/con)</label>
+                        <input type="number" id="pigletPrice" value="1500000" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Giá thức ăn TB (đ/kg)</label>
+                        <input type="number" id="feedPrice" value="13000" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Giá heo hơi xuất (đ/kg)</label>
+                        <input type="number" id="salePrice" value="62000" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+                <button onclick="calculate()" class="w-full mt-6 bg-emerald-600 text-white py-3 rounded-lg font-bold hover:bg-emerald-700 transition">
+                    Tính toán
+                </button>
+                <div id="result" class="mt-6 hidden">
+                    <div class="grid md:grid-cols-3 gap-4 text-center">
+                        <div class="bg-red-50 p-4 rounded-xl">
+                            <p class="text-sm text-gray-600">Tổng chi phí</p>
+                            <p id="totalCost" class="text-2xl font-bold text-red-600">0 đ</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-xl">
+                            <p class="text-sm text-gray-600">Doanh thu dự kiến</p>
+                            <p id="revenue" class="text-2xl font-bold text-green-600">0 đ</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl">
+                            <p class="text-sm text-gray-600">Lợi nhuận ước tính</p>
+                            <p id="profit" class="text-2xl font-bold text-blue-600">0 đ</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-4 text-center">* Ước tính với FCR=2.5, trọng lượng xuất 105kg, thời gian nuôi 4-5 tháng. Chưa bao gồm chi phí chuồng trại, nhân công, thuốc thú y.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-extrabold text-gray-800 mb-4">💡 Kinh Nghiệm Thực Tế</h3>
+                <p class="text-gray-600">Những bài học xương máu từ người trong nghề</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="flex gap-4 bg-white p-5 rounded-xl shadow-md">
+                    <div class="text-3xl">✅</div>
+                    <div>
+                        <h5 class="font-bold text-gray-800">NÊN LÀM</h5>
+                        <ul class="text-sm text-gray-600 space-y-1 mt-2">
+                            <li>• Mua giống từ cơ sở uy tín, có nguồn gốc rõ ràng</li>
+                            <li>• Cách ly heo mới về ít nhất 2 tuần</li>
+                            <li>• Ghi chép đầy đủ: lượng ăn, vaccine, thuốc</li>
+                            <li>• Khử trùng chuồng định kỳ (2 lần/tuần)</li>
+                            <li>• Quan sát đàn heo mỗi ngày, phát hiện sớm bất thường</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex gap-4 bg-white p-5 rounded-xl shadow-md">
+                    <div class="text-3xl">❌</div>
+                    <div>
+                        <h5 class="font-bold text-gray-800">KHÔNG NÊN</h5>
+                        <ul class="text-sm text-gray-600 space-y-1 mt-2">
+                            <li>• Mua heo trôi nổi, không rõ nguồn gốc</li>
+                            <li>• Để khách tham quan tự do vào chuồng</li>
+                            <li>• Dùng thức ăn thừa, không đảm bảo vệ sinh</li>
+                            <li>• Bỏ qua tiêm phòng để tiết kiệm chi phí</li>
+                            <li>• Tự ý dùng kháng sinh không theo chỉ định</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-10">
+                <div>
+                    <h3 class="text-2xl font-extrabold text-gray-800 mb-6">📞 Liên Hệ Tư Vấn</h3>
+                    <p class="text-gray-600 mb-6">Có thắc mắc về chăn nuôi? Đừng ngại liên hệ với chúng tôi!</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">📱</span>
+                            <div>
+                                <p class="font-semibold">Hotline</p>
+                                <p class="text-emerald-600">0909 123 456</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">📧</span>
+                            <div>
+                                <p class="font-semibold">Email</p>
+                                <p class="text-emerald-600">tuvan@heoviet.pro</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">📍</span>
+                            <div>
+                                <p class="font-semibold">Địa chỉ</p>
+                                <p class="text-gray-600">Số 123 Quốc Lộ 1A, Bình Dương</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <form class="bg-white p-6 rounded-xl shadow-lg">
+                        <h4 class="font-bold text-lg mb-4">Gửi câu hỏi cho chuyên gia</h4>
+                        <div class="space-y-4">
+                            <input type="text" placeholder="Họ và tên" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-emerald-500">
+                            <input type="tel" placeholder="Số điện thoại" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-emerald-500">
+                            <textarea placeholder="Nội dung câu hỏi..." rows="4" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                            <button type="submit" class="w-full bg-emerald-600 text-white py-3 rounded-lg font-bold hover:bg-emerald-700 transition">
+                                Gửi câu hỏi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-3xl">🐷</span>
+                        <span class="font-bold text-xl">HeoViet Pro</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Đồng hành cùng bà con nông dân Việt Nam trong hành trình chăn nuôi heo hiệu quả và bền vững.</p>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Liên kết nhanh</h5>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#techniques" class="hover:text-white">Kỹ thuật nuôi</a></li>
+                        <li><a href="#breeds" class="hover:text-white">Giống heo</a></li>
+                        <li><a href="#nutrition" class="hover:text-white">Dinh dưỡng</a></li>
+                        <li><a href="#diseases" class="hover:text-white">Phòng bệnh</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Tài nguyên</h5>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white">Bảng giá heo</a></li>
+                        <li><a href="#" class="hover:text-white">Công cụ tính toán</a></li>
+                        <li><a href="#" class="hover:text-white">Video hướng dẫn</a></li>
+                        <li><a href="#" class="hover:text-white">Cộng đồng</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Theo dõi chúng tôi</h5>
+                    <div class="flex gap-4 text-2xl">
+                        <a href="#" class="hover:text-emerald-400">📘</a>
+                        <a href="#" class="hover:text-emerald-400">📺</a>
+                        <a href="#" class="hover:text-emerald-400">📸</a>
+                        <a href="#" class="hover:text-emerald-400">✉️</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <p>© 2024 HeoViet Pro - Chăn nuôi heo thông minh. Phát triển bởi đội ngũ chuyên gia nông nghiệp Việt Nam.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Cost Calculator
+        function calculate() {
+            const count = parseInt(document.getElementById('pigCount').value);
+            const pigletPrice = parseInt(document.getElementById('pigletPrice').value);
+            const feedPrice = parseInt(document.getElementById('feedPrice').value);
+            const salePrice = parseInt(document.getElementById('salePrice').value);
+
+            // Assumptions
+            const fcr = 2.5;
+            const weightGain = 90; // kg (từ 15kg lên 105kg)
+            const feedPerPig = weightGain * fcr; // kg thức ăn/con
+            const otherCost = 200000; // Thuốc, vaccine, điện nước...
+
+            const feedCost = feedPerPig * feedPrice * count;
+            const pigletCost = pigletPrice * count;
+            const misc = otherCost * count;
+            const totalCost = feedCost + pigletCost + misc;
+
+            const saleWeight = 105; // kg/con
+            const revenue = saleWeight * salePrice * count * 0.95; // 5% hao hụt
+
+            const profit = revenue - totalCost;
+
+            document.getElementById('totalCost').textContent = totalCost.toLocaleString('vi-VN') + ' đ';
+            document.getElementById('revenue').textContent = revenue.toLocaleString('vi-VN') + ' đ';
+            document.getElementById('profit').textContent = profit.toLocaleString('vi-VN') + ' đ';
+            document.getElementById('profit').className = profit >= 0 
+                ? 'text-2xl font-bold text-green-600' 
+                : 'text-2xl font-bold text-red-600';
+            document.getElementById('result').classList.remove('hidden');
+        }
+
+        // Simulate live prices
+        function updatePrices() {
+            const base = { north: 62000, center: 61000, south: 60000 };
+            const variation = () => Math.floor(Math.random() * 2000) - 1000;
+            
+            document.getElementById('priceNorth').textContent = (base.north + variation()).toLocaleString('vi-VN');
+            document.getElementById('priceCenter').textContent = (base.center + variation()).toLocaleString('vi-VN');
+            document.getElementById('priceSouth').textContent = (base.south + variation()).toLocaleString('vi-VN');
+        }
+
+        // Update prices every 30 seconds
+        setInterval(updatePrices, 30000);
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
